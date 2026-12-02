@@ -5,27 +5,27 @@ import pygame
 class SoundManager:
     """Manages music and sound effects in the game."""
 
-    def __init__(self, paths_config):
+    def __init__(self, paths):
         """
         Initializes the sound manager by loading sounds files.
 
         Args:
-            paths_config (dict): Paths to sound files.
+            paths (dict): Paths to sound files.
         """
         self.volume = 1
         self.playing_music = True
         self.playing_sound_effects = True
-        self.paths_config = paths_config
+        self.paths = paths
         self.initialize_sounds()
 
     def initialize_sounds(self):
         """Loads all sound files."""
         self.jump_sound = pygame.mixer.Sound(
-            self.paths_config.get("jump_sound"))
+            self.paths.get("jump_sound"))
         self.collision_sound = pygame.mixer.Sound(
-            self.paths_config.get("collision_sound"))
+            self.paths.get("collision_sound"))
         pygame.mixer.music.load(
-            self.paths_config.get("background_music"))
+            self.paths.get("background_music"))
 
     def play_music(self):
         """Plays background music continuously when music is enabled."""
@@ -80,3 +80,4 @@ class SoundManager:
         self.volume = selected/10
         pygame.mixer.music.set_volume(self.volume)
         self.update_sound_effect_volume()
+        

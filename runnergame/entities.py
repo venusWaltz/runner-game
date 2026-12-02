@@ -151,3 +151,4 @@ class Obstacle(pygame.sprite.Sprite):
         self.glow_rect.center = self.rect.center
         self.rect.move_ip(-speed, 0)
         self.glow_rect.move_ip(-speed, 0)
+        

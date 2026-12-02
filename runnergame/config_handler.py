@@ -52,3 +52,4 @@ class ConfigHandler:
         """
         section_config = self.config.get(section, {})
         return section_config.get(key) if key else section_config
+    

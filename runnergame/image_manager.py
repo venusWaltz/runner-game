@@ -8,14 +8,14 @@ from constants import WIDTH, GROUND_DIM, PLAYER_SCALE, OBSTACLE_SCALE, GLOW_SCAL
 class ImageManager:
     """Manages loading, scaling, and storing images used in the game."""
 
-    def __init__(self, paths_config):
+    def __init__(self, paths):
         """
         Initializes the image manager by loading and configuring images.
 
         Args:
-            paths_config (dict): Paths to image directories.
+            paths (dict): Paths to image directories.
         """
-        self.paths_config = paths_config
+        self.paths = paths
         self.initialize_images()
         self.len_bg = len(self.bg_imgs)
         self.len_obs = len(self.obs_imgs)
@@ -29,15 +29,15 @@ class ImageManager:
         """
         try:
             self.run_imgs = self.load_images_from_directory(
-                self.paths_config.get("run"), PLAYER_SCALE, True)
+                self.paths.get("run"), PLAYER_SCALE, True)
             self.jump_imgs = self.load_images_from_directory(
-                self.paths_config.get("jump"), PLAYER_SCALE, True)
+                self.paths.get("jump"), PLAYER_SCALE, True)
             self.obs_imgs = self.load_images_from_directory(
-                self.paths_config.get("obstacle"), OBSTACLE_SCALE, True)
+                self.paths.get("obstacle"), OBSTACLE_SCALE, True)
             self.ground_img = self.load_image(
-                self.paths_config.get("ground"), (GROUND_DIM, GROUND_DIM))
+                self.paths.get("ground"), (GROUND_DIM, GROUND_DIM))
             self.bg_imgs = self.load_images_from_directory(
-                self.paths_config.get("background"))  
+                self.paths.get("background"))  
             self.scale_background_images()
             self.initialize_glow_img()
         except FileNotFoundError as e:
@@ -57,7 +57,7 @@ class ImageManager:
         glow_scale = (
             int(GLOW_SCALE[0] * self.obs_imgs[10].get_width()), 
             int(GLOW_SCALE[1] * self.obs_imgs[10].get_width()))
-        self.glow_img = self.load_image(self.paths_config.get("glow"),
+        self.glow_img = self.load_image(self.paths.get("glow"),
                                         glow_scale)
         self.glow_img.set_alpha(65)
     
@@ -121,3 +121,4 @@ class ImageManager:
             pygame.Surface: The scaled image.
         """
         return pygame.transform.scale(image, scale)
+    

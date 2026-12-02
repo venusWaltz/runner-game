@@ -3,30 +3,31 @@
 import pygame
 import pygame_menu
 from game import Game
-from constants import (WIDTH, HEIGHT, DEFAULT, BLUE, DARK, GREEN, 
-                       ORANGE, SOLARIZED)
+from constants import WIDTH, HEIGHT, DEFAULT, BLUE, DARK, GREEN, ORANGE, SOLARIZED
 
 class Menu:
     """Manages the game menu system."""
 
-    def __init__(self, screen, sound_manager, image_manager, info):
+    def __init__(self, screen, sound_manager, image_manager, request_manager, info):
         """
         Initializes the menu system.
 
         Args:
             screen (pygame.Surface): Used for rendering.
-            sound_manager (SoundManager): Used for audio control.
-            image_manager (ImageManager): Used for image control.
+            sound_manager (SoundManager): Stores music and sounds.
+            image_manager (ImageManager): Stores images.
+            request_manager (RequestManager): Handles API requests.
             info (list[str]): Information to display under Info menu.
         """
         self.screen = screen
         self.sound_manager = sound_manager
         self.image_manager = image_manager
+        self.request_manager = request_manager
+        self.main_menu = None
+        self.end_menu = None
         self.info = info
         self.high_score = 0
         self.window_theme = DARK
-        self.main_menu = None
-        self.end_menu = None
     
     def create_main_menu(self):
         """
@@ -37,12 +38,14 @@ class Menu:
             height=HEIGHT, theme=self.window_theme, 
             title="Welcome", width=WIDTH
         )
+        username_menu = self.create_username_menu()
         settings_menu = self.create_settings_menu()
         info_menu = self.create_info_menu()
-        self.main_menu.add.button("Play", self.start_game)
+        
+        self.main_menu.add.button("Play", username_menu)
         self.main_menu.add.button("Settings", settings_menu)
         self.main_menu.add.button("Info", info_menu)
-        self.main_menu.add.button("Quit", pygame.quit)
+        self.main_menu.add.button("Quit", pygame.QUIT)
 
     def create_settings_menu(self):
         """
@@ -149,7 +152,7 @@ class Menu:
             self.end_menu.add.label(f"High score: {self.high_score}")
         self.end_menu.add.button("Try again", self.restart_game)
         self.end_menu.add.button("Back to main menu", self.return_to_main_menu)
-        self.end_menu.add.button("Quit", pygame.quit)
+        self.end_menu.add.button("Quit", pygame.QUIT)
     
     def update_high_score(self, score):
         """
@@ -160,7 +163,36 @@ class Menu:
         """
         if score > self.high_score:
             self.high_score = score
+            self.request_manager.send_score_data(score)
             
+    def create_username_menu(self):
+        """Prompt user to create a username."""
+        username_menu = pygame_menu.Menu(
+            height=HEIGHT, theme=self.window_theme, title="Enter Username", width=WIDTH
+        )
+        
+        username_menu.add.text_input(
+            "Username: ",
+            # default="Player",
+            maxchar=12,
+            onchange=self.request_manager.set_user
+        )
+
+        warning_label = username_menu.add.label("", font_size=20)
+        username_menu.add.button("Start Game", lambda: self.validate_input(warning_label))
+        return username_menu
+
+    def validate_input(self, warning_label):
+        """Check if user has entered a valid username before starting game.
+        
+        Args:
+            warning_label (pygame_menu.widgets.Label): Label used to display error messages to the user.
+        """
+        if self.request_manager.user and self.request_manager.user.strip():
+            self.start_game()
+        else:
+            warning_label.set_title("Please enter a valid username.")
+
     def start_game(self):
         """Initializes and runs a new Game instance."""
         game = Game(self.screen, self)

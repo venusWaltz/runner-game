@@ -12,3 +12,6 @@ ground = "images/ground.png"
 jump_sound = "sounds/rising.ogg"
 collision_sound = "sounds/collision.ogg"
 background_music = "sounds/main_title.mp3"
+
+[api]
+base_url = "https://3m1rhlhpi3.execute-api.us-west-2.amazonaws.com/default"

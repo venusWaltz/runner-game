@@ -7,8 +7,9 @@ from pygame_menu import themes
 TITLE = "Runner game"
 GAME_SCALE = 1
 game_scale = GAME_SCALE if GAME_SCALE > 1 else 1
-WIDTH = int(750 * GAME_SCALE)
-HEIGHT = int(500 * GAME_SCALE)
+aspect_ratio = 1.5
+HEIGHT = int(700 * GAME_SCALE)
+WIDTH = int(HEIGHT*aspect_ratio * GAME_SCALE)
 FONTPT = int(28 * game_scale)
 WINDOW_SIZE = [WIDTH, HEIGHT]
 GROUND_DIMENSION_FACTOR = 0.25

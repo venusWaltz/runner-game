@@ -50,8 +50,8 @@ class Game:
         self.score = 0
         self.min = 0
         self.sec = 0
-        self.v = JUMP_SPEED  # velocity
-        self.m = 1  # mass
+        self.v = JUMP_SPEED # velocity
+        self.m = 1          # mass
         self.is_jumping = False
 
     def play_game(self): 

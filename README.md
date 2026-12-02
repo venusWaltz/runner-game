@@ -1,4 +1,4 @@
-# Runner Game
+<h1 align="center">Runner Game</h1>
 
 <div align="center">
     <img src="images\runshoot\runshoot-5.gif" width="45">
